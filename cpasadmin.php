@@ -325,7 +325,7 @@ class GetRoleAndFolders {
         global $wpdb;
         //petery comment out the following and change to meta_kay='role
         //$querystr = "SELECT DISTINCT meta_value FROM wp_usermeta WHERE meta_key = 'division_drop_down'";
-        $querystr = "SELECT DISTINCT meta_value FROM wp_usermeta WHERE meta_key = 'role'";
+        $querystr = "SELECT DISTINCT meta_value FROM wp_usermeta WHERE meta_key = 'wp_user_level'";
         $role_competition =  $wpdb->get_results($querystr, ARRAY_A);
         $counter = 0;
         foreach ($role_competition as $role_item => $fields) {
@@ -354,7 +354,7 @@ if (($login_check) && isset($_POST['randomize'])) {
     global $wpdb;
     //petery code comment out this line and change to WHERE role=subscriber
     //$querystr = "SELECT DISTINCT meta_value FROM wp_usermeta WHERE meta_key = 'division_drop_down'";
-    $querystr = "SELECT DISTINCT meta_value FROM wp_usermeta WHERE meta_key = 'role'";
+    $querystr = "SELECT DISTINCT meta_value FROM wp_usermeta WHERE meta_key = 'wp_user_level'";
     $role_competition =  $wpdb->get_results($querystr, ARRAY_A);
     $counter = 0;
 
@@ -381,8 +381,9 @@ if (($login_check) && isset($_POST['randomize'])) {
 	foreach ( $user_array as $user ) {
 		error_log("the user id from the array is ". $user->ID );
 		if ($user->ID != '1') {
-            //PeterY change this to role
-            $user_role = get_user_meta($user->ID, "role", true);
+            //PeterY change this to wp_user_level
+            $user_role = get_user_meta($user->ID, "wp_user_level", true);
+            echo("helo<br>");
             //PeterY debug code below
             //echo("the user name is {$user->display_name}<br>");
             //echo("the user role is $user_role <br>");
@@ -609,7 +610,7 @@ else if ($login_check) {
     $result = is_array($result) ? $result : [];
     //end of Gemini AI suggestion
     //var_dump($var_role);
-    //echo(var_dump($keys_of_role));
+    echo(var_dump($keys_of_role));
     $result_intersect = array_intersect($result, $keys_of_role);
     unset($result_intersect[0]);
     $folders_division = array_values($result_intersect);
