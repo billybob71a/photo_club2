@@ -33,9 +33,9 @@ function display_photos_all($keys_of_role_unique, $sub_folder_current) {
     // $pattern = '/^\d+__(\w+)__LEVEL_0__([A-Za-z ]+)________([\w.-]+\.jpe?g)$/u';
     //$pattern = '/^\d+__([\w\s\'.-]+)__LEVEL_0__([A-Za-z ]+)________([\w\s\'._-]+\.jpe?g)$/ui';
     //here is Gemini suggestion of using non-greedy catch-all instead of listing every possible character
-    $pattern = '/^\d+__(.*?)__subscriber__(.*?)________(.*?\.[jJ][pP][eE]?[gG])$/ui';
-    $list_file = $_SERVER['DOCUMENT_ROOT'] . '/wp-content/uploads/' . $sub_folder_current . '/photo_random/subscriber/subscriber_list.txt';
-    $list_file_dir = $_SERVER['DOCUMENT_ROOT'] . '/wp-content/uploads/' . $sub_folder_current . '/photo_random/subscriber';
+    $pattern = '/^\d+__(.*?)__0__(.*?)________(.*?\.[jJ][pP][eE]?[gG])$/ui';
+    $list_file = $_SERVER['DOCUMENT_ROOT'] . '/wp-content/uploads/' . $sub_folder_current . '/photo_random/0/0_list.txt';
+    $list_file_dir = $_SERVER['DOCUMENT_ROOT'] . '/wp-content/uploads/' . $sub_folder_current . '/photo_random/0';
     $list_file_contents = file($list_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     $search = "'";    // Find the single quote
     $replace = "apostrophe"; // Replace it with a backslash followed by a single quote
