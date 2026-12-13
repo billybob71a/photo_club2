@@ -354,7 +354,7 @@ if (($login_check) && isset($_POST['randomize'])) {
     global $wpdb;
     //petery code comment out this line and change to WHERE role=subscriber
     //$querystr = "SELECT DISTINCT meta_value FROM wp_usermeta WHERE meta_key = 'division_drop_down'";
-    $querystr = "SELECT DISTINCT meta_value FROM wp_usermeta WHERE meta_key = 'role'";
+    $querystr = "SELECT DISTINCT meta_value FROM wp_usermeta WHERE meta_key = 'wp_user_level'";
     $role_competition =  $wpdb->get_results($querystr, ARRAY_A);
     $counter = 0;
 
@@ -382,7 +382,7 @@ if (($login_check) && isset($_POST['randomize'])) {
 		error_log("the user id from the array is ". $user->ID );
 		if ($user->ID != '1') {
             //PeterY change this to role
-            $user_role = get_user_meta($user->ID, "role", true);
+            $user_role = get_user_meta($user->ID, "wp_user_level", true);
             //PeterY debug code below
             //echo("the user name is {$user->display_name}<br>");
             //echo("the user role is $user_role <br>");
